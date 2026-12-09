@@ -1,0 +1,658 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root {
+    --preto: #0b0b0b;
+    --amarelo: #ffd400;
+    --branco: #ffffff;
+    --cinza: #a5a5a5;
+    --fundo-cinza: #151515;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--branco);
+    min-height: 100vh;
+}
+
+.interface {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.flex {
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.subtitulo {
+    color: var(--amarelo);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+h2.titulos {
+    color: var(--branco);
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+h2.titulos span {
+    color: var(--amarelo);
+}
+
+.btn-contato button {
+    padding: 13px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--preto);
+    background-color: var(--amarelo);
+    border: 2px solid var(--amarelo);
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.btn-contato button:hover {
+    background-color: transparent;
+    color: var(--amarelo);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #ffd40025;
+}
+
+
+/* ESTILO DO CABEÇALHO */
+
+header {
+    padding: 20px 4%;
+    border-bottom: 1px solid #ffffff12;
+}
+
+header > .interface {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+header .logo img {
+    width: 150px;
+    height: auto;
+}
+
+header a {
+    color: var(--cinza);
+    display: inline-block;
+    transition: .3s;
+}
+
+header nav.menu-desktop a:hover {
+    color: var(--amarelo);
+}
+
+header nav ul {
+    list-style-type: none;
+}
+
+header nav.menu-desktop ul li {
+    display: inline-block;
+    padding: 0 18px;
+    font-size: 14px;
+}
+
+
+/* ESTILO DO MENU MOBILE */
+
+.btn-abrir-menu {
+    display: none;
+    cursor: pointer;
+}
+
+.btn-abrir-menu i {
+    color: var(--amarelo);
+    font-size: 35px;
+}
+
+.menu-mobile {
+    background-color: var(--preto);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 99999;
+    width: 0;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.menu-mobile.abrir-menu {
+    width: 70%;
+    max-width: 350px;
+}
+
+.menu-mobile .btn-fechar {
+    padding: 25px 8%;
+    text-align: right;
+    cursor: pointer;
+}
+
+.menu-mobile .btn-fechar i {
+    color: var(--amarelo);
+    font-size: 28px;
+}
+
+.menu-mobile nav ul {
+    text-align: right;
+    list-style-type: none;
+}
+
+.menu-mobile nav ul li a {
+    color: var(--branco);
+    font-size: 17px;
+    padding: 18px 8%;
+    display: block;
+}
+
+.menu-mobile nav ul li a:hover {
+    background-color: var(--amarelo);
+    color: var(--preto);
+}
+
+.overlay-menu {
+    background-color: #000000d9;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    inset: 0;
+    z-index: 88888;
+    display: none;
+}
+
+.overlay-menu.ativo {
+    display: block;
+}
+
+
+/* ESTILO DO TOPO DO SITE */
+
+section.topo-do-site {
+    padding: 75px 4%;
+}
+
+section.topo-do-site .flex {
+    align-items: center;
+    justify-content: space-between;
+    gap: 65px;
+}
+
+.txt-topo-site {
+    flex: 1;
+}
+
+.topo-do-site h1 {
+    color: var(--branco);
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.topo-do-site .txt-topo-site h1 span {
+    color: var(--amarelo);
+    display: block;
+}
+
+.topo-do-site .txt-topo-site p {
+    color: var(--cinza);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 22px 0 30px;
+    max-width: 520px;
+}
+
+.topo-do-site .img-topo-site {
+    flex: 1;
+    min-width: 0;
+}
+
+.topo-do-site .img-topo-site img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* ESTILO DOS SERVIÇOS */
+
+section.servicos {
+    padding: 70px 4%;
+    background-color: var(--fundo-cinza);
+}
+
+.titulo-servicos {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-servicos h2 {
+    margin-top: 12px;
+}
+
+.titulo-servicos h2 span {
+    color: var(--amarelo);
+}
+
+section.servicos .flex {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+}
+
+.servicos .servicos-box {
+    flex: 1 1 30%;
+    min-width: 200px;
+    padding: 28px 20px;
+    background-color: #1d1d1d;
+    border: 1px solid #ffffff10;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.servicos .servicos-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--amarelo);
+}
+
+.servicos .servicos-box i {
+    color: var(--amarelo);
+    font-size: 32px;
+}
+
+.servicos .servicos-box h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+
+/* ESTILO DOS DIFERENCIAIS */
+
+section.sobre {
+    padding: 75px 4%;
+}
+
+section.sobre .flex {
+    align-items: center;
+    gap: 50px;
+}
+
+.sobre .sobre-titulo {
+    flex: 1;
+}
+
+.sobre .sobre-titulo h2 {
+    font-size: 34px;
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.sobre .sobre-titulo h2 span {
+    color: var(--amarelo);
+    display: block;
+}
+
+.sobre .sobre-box {
+    flex: 1.5;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.sobre .diferencial {
+    padding: 15px;
+}
+
+.sobre .diferencial i {
+    color: var(--amarelo);
+    font-size: 30px;
+}
+
+.sobre .diferencial h3 {
+    font-size: 16px;
+    margin: 10px 0 5px;
+}
+
+.sobre .diferencial p {
+    color: var(--cinza);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ESTILO DO CONTATO */
+
+section.contato {
+    padding: 55px 4%;
+    background-color: var(--fundo-cinza);
+}
+
+section.contato .flex {
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.txt-contato {
+    flex: 1;
+}
+
+.txt-contato h2 {
+    font-size: 34px;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.txt-contato p {
+    color: var(--cinza);
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.img-contato {
+    flex: 0 1 320px;
+}
+
+.img-contato img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* ESTILO DO RODAPÉ */
+
+footer {
+    padding: 30px 4%;
+    background-color: var(--preto);
+}
+
+footer .line-footer {
+    padding: 15px 0;
+}
+
+footer .flex {
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer .logo-footer img {
+    width: 140px;
+    height: auto;
+}
+
+footer .localizacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+footer .localizacao i {
+    color: var(--amarelo);
+    font-size: 20px;
+}
+
+footer .localizacao p {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+footer .borda {
+    border-top: 1px solid #ffffff20;
+    margin-top: 10px;
+    text-align: center;
+}
+
+footer .line-footer p {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media screen and (max-width: 1090px) {
+
+    /* CLASSES GERAIS */
+
+    .interface {
+        width: 100%;
+    }
+
+    .flex {
+        flex-direction: column;
+    }
+
+    h2.titulos {
+        font-size: 30px;
+    }
+
+
+    /* CABEÇALHO */
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-desktop,
+    header .btn-contato {
+        display: none;
+    }
+
+    .btn-abrir-menu {
+        display: block;
+    }
+
+
+    /* TOPO DO SITE */
+
+    section.topo-do-site {
+        padding: 50px 6%;
+    }
+
+    section.topo-do-site .flex {
+        flex-direction: column-reverse;
+        gap: 35px;
+    }
+
+    .topo-do-site h1 {
+        font-size: 34px;
+    }
+
+    .topo-do-site .txt-topo-site p {
+        font-size: 14px;
+    }
+
+    .topo-do-site .img-topo-site {
+        width: 100%;
+    }
+
+    .topo-do-site .img-topo-site img {
+        max-height: 350px;
+    }
+
+
+    /* SERVIÇOS */
+
+    section.servicos {
+        padding: 50px 6%;
+    }
+
+    section.servicos .flex {
+        flex-direction: row;
+    }
+
+    .servicos .servicos-box {
+        flex: 1 1 45%;
+        min-width: 0;
+    }
+
+
+    /* DIFERENCIAIS */
+
+    section.sobre {
+        padding: 55px 6%;
+    }
+
+    section.sobre .flex {
+        gap: 30px;
+    }
+
+    .sobre .sobre-titulo h2 {
+        font-size: 30px;
+    }
+
+    .sobre .sobre-box {
+        width: 100%;
+    }
+
+
+    /* CONTATO */
+
+    section.contato {
+        padding: 45px 6%;
+    }
+
+    section.contato .flex {
+        gap: 30px;
+    }
+
+    .txt-contato h2 {
+        font-size: 29px;
+    }
+
+    .img-contato {
+        width: 100%;
+        flex: auto;
+    }
+
+    .img-contato img {
+        max-height: 220px;
+    }
+
+
+    /* RODAPÉ */
+
+    footer {
+        padding: 25px 6%;
+    }
+
+    footer .flex {
+        flex-direction: row;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+
+    /* TOPO */
+
+    .topo-do-site h1 {
+        font-size: 29px;
+    }
+
+    .subtitulo {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .topo-do-site .txt-topo-site p {
+        line-height: 1.7;
+    }
+
+    .btn-contato button {
+        padding: 12px 18px;
+        font-size: 13px;
+    }
+
+
+    /* SERVIÇOS */
+
+    .titulo-servicos h2 {
+        font-size: 27px;
+    }
+
+    .servicos .servicos-box {
+        flex: 1 1 100%;
+        padding: 22px;
+    }
+
+
+    /* DIFERENCIAIS */
+
+    .sobre .sobre-titulo h2 {
+        font-size: 27px;
+    }
+
+    .sobre .sobre-box {
+        gap: 10px;
+    }
+
+    .sobre .diferencial {
+        padding: 10px 5px;
+    }
+
+    .sobre .diferencial h3 {
+        font-size: 14px;
+    }
+
+    .sobre .diferencial p {
+        font-size: 12px;
+    }
+
+
+    /* CONTATO */
+
+    .txt-contato h2 {
+        font-size: 27px;
+    }
+
+
+    /* RODAPÉ */
+
+    footer .flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    footer .localizacao {
+        justify-content: center;
+    }
+
+}
